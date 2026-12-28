@@ -7,7 +7,9 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
+  // The site shows photos through /_next/image, which makes smaller copies (front/src/utils/photos.js).
   images: {
+    qualities: [75, 85],
     localPatterns: [
       {
         pathname: '/api/media/file/**',

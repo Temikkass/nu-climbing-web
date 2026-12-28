@@ -1,4 +1,5 @@
 import Button from '../Button/Button.jsx'
+import Photo from '../Photo/Photo.jsx'
 import styles from './Card.module.css'
 import defaultImage from '../../assets/default_image.jpg'
 
@@ -15,7 +16,7 @@ function Card({
     return (
         <div className={styles.card}>
             <div className={styles.imageWrapper}>
-                <img src={cardImage} alt={cardTitle} />
+                <Photo src={cardImage} alt={cardTitle} sizes="(max-width: 720px) 100vw, 330px" />
                 {cardDate && <span className={styles.date}>{cardDate}</span>}
             </div>
             <h2>{cardTitle}</h2>

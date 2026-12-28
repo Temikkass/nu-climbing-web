@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Button from '../Components/Button/Button.jsx'
+import Photo from '../Components/Photo/Photo.jsx'
 import { getEvent } from '../api/events.js'
 import { formatEventTime, formatSlots, getRegistrationState, registrationLabels } from '../utils/events.js'
 import postStyles from './Post.module.css'
@@ -37,7 +38,7 @@ function Event() {
         <main className="page">
             <Link to="/projects" className={postStyles.back}>← Back to events</Link>
             <h1>{event.title}</h1>
-            <img src={event.image} alt={event.title} className={postStyles.image} />
+            <Photo src={event.image} alt={event.title} className={postStyles.image} sizes="(max-width: 1060px) 100vw, 1020px" first />
             <dl className={styles.details}>
                 <div>
                     <dt>Time</dt>

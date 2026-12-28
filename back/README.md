@@ -65,6 +65,11 @@ site. PNG becomes WebP, which keeps transparency. Photos that are already small 
 pixels) are not touched. Only the small version is stored, without its GPS location: keep your originals
 somewhere else. Photos uploaded before this was added stay large until you upload them again.
 
+The site never loads the stored photo directly: it asks for a copy in the size it is shown, through
+`/_next/image` (see `front/src/utils/photos.js` and `images` in `next.config.ts`). Vercel makes each copy
+once and keeps it; the free plan allows 5,000 new copies a month. If that runs out, the site shows the
+stored photos instead.
+
 ## Public API
 
 Everything the site shows is readable without login, e.g. `GET /api/posts`, `/api/events`,

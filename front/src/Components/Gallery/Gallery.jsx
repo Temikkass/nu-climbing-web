@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import Photo from '../Photo/Photo.jsx'
 import styles from './Gallery.module.css'
 
 // A grid of photos. Clicking one opens it large; arrows (or arrow keys) switch photos, Esc closes.
@@ -36,7 +37,7 @@ function Gallery({ photos }) {
                         onClick={() => setIndex(i)}
                         aria-label={`Open photo ${i + 1} of ${photos.length}`}
                     >
-                        <img src={photo.url} alt={photo.alt} loading="lazy" />
+                        <Photo src={photo.url} alt={photo.alt} sizes="(max-width: 720px) 50vw, 330px" />
                     </button>
                 ))}
             </div>
@@ -50,7 +51,7 @@ function Gallery({ photos }) {
                     onKeyDown={onKeyDown}
                     onClick={onClick}
                 >
-                    <img src={photos[index].url} alt={photos[index].alt} />
+                    <Photo src={photos[index].url} alt={photos[index].alt} sizes="100vw" first />
                     <button type="button" className={styles.close} onClick={() => dialog.current.close()} aria-label="Close">×</button>
                     {many && (
                         <>

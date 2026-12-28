@@ -1,4 +1,5 @@
 import { getDoc, imageUrl, listDocs, paragraphs } from './client.js'
+import { withFastPhotos } from '../utils/photos.js'
 
 const pad = n => String(n).padStart(2, '0')
 
@@ -11,7 +12,7 @@ function toPost(doc) {
         image: imageUrl(doc.image),
         card_date: `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.${date.getFullYear()}`,
         // Formatted text for the page itself, plain paragraphs for card previews.
-        html: doc.bodyHtml ?? '',
+        html: withFastPhotos(doc.bodyHtml),
         text: paragraphs(doc.bodyText),
         // Photos for the grid at the end. A photo deleted in the admin has no url: skip it.
         gallery: (doc.gallery ?? []).filter(photo => photo?.url).map(photo => ({

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Gallery from '../Components/Gallery/Gallery.jsx'
+import Photo from '../Components/Photo/Photo.jsx'
 import { getPost } from '../api/posts.js'
 import styles from './Post.module.css'
 
@@ -34,7 +35,7 @@ function Post() {
             <Link to="/blog" className={styles.back}>← Back to blog</Link>
             <h1>{post.title}</h1>
             <span className={styles.date}>{post.card_date}</span>
-            <img src={post.image} alt={post.title} className={styles.image} />
+            <Photo src={post.image} alt={post.title} className={styles.image} sizes="(max-width: 1060px) 100vw, 1020px" first />
             {/* Formatted text from the admin editor; the backend builds this HTML and escapes it. */}
             <div className={styles.text} dangerouslySetInnerHTML={{ __html: post.html }} />
             {post.gallery.length > 0 && <Gallery photos={post.gallery} />}
