@@ -15,6 +15,7 @@ import { Registrations } from './collections/Registrations'
 import { Users } from './collections/Users'
 import { addRegistrationGuards } from './database/registrationGuards'
 import { About } from './globals/About'
+import { Home } from './globals/Home'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -50,7 +51,7 @@ export default buildConfig({
     },
   },
   collections: [Posts, Projects, Events, Registrations, Courses, Media, Users],
-  globals: [About],
+  globals: [Home, About],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
@@ -66,7 +67,7 @@ export default buildConfig({
     migrationDir: path.resolve(dirname, 'migrations'),
   }),
   upload: {
-    limits: { fileSize: 5 * 1024 * 1024 }, // 5 MB per image
+    limits: { fileSize: 50 * 1024 * 1024 }, // 50 MB per image; shrinkImage.ts then makes it small
   },
   sharp,
   // In development Payload creates tables automatically ("push"), so the registration guards are

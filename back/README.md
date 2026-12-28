@@ -43,7 +43,8 @@ npm run unseed   # removes exactly those examples; your own content is never tou
 |---|---|
 | `src/payload.config.ts` | Main config: collections, database, CORS for the site, image size limit |
 | `src/collections/` | One file per collection (fields, who can read/edit, admin columns) |
-| `src/globals/` | Single pages edited in the admin: `About.ts` is the site's "About us" page |
+| `src/globals/` | Single pages edited in the admin: `Home.ts` is the top of the home page, `About.ts` the "About us" page |
+| `src/shrinkImage.ts` | Makes every uploaded photo small (see "Photos") |
 | `src/registration/` | Registration endpoint, validation rules, rate limit, Google Sheets copy |
 | `src/database/registrationGuards.ts` | PostgreSQL trigger that refuses registrations for a full event |
 | `src/seed/` | Example content and its placeholder images |
@@ -55,6 +56,14 @@ npm run unseed   # removes exactly those examples; your own content is never tou
 Text fields (`body`) are plain text with paragraphs separated by an empty line. An event's
 "registered" number is counted from the registrations, never stored. Deleting an event also
 deletes its registrations.
+
+## Photos
+
+Upload photos straight from the camera (JPEG, PNG or WebP, up to 50 MB). `src/shrinkImage.ts` makes
+each one at most 2560 pixels on its longer side, usually 0.3-1.2 MB, with no visible difference on the
+site. PNG becomes WebP, which keeps transparency. Photos that are already small (under 500 KB and 2560
+pixels) are not touched. Only the small version is stored, without its GPS location: keep your originals
+somewhere else. Photos uploaded before this was added stay large until you upload them again.
 
 ## Public API
 
