@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import MaterialIcon from '../Components/MaterialIcon/MaterialIcon.jsx'
+import Photo from '../Components/Photo/Photo.jsx'
 import { getCourse } from '../api/courses.js'
 import styles from './Course.module.css'
 
@@ -34,12 +35,12 @@ function Course() {
             <Link to="/learning" className={styles.back}>← Back to learning</Link>
             <h1>{course.title}</h1>
             <p className={styles.description}>{course.description}</p>
-            <img src={course.image} alt={course.title} className={styles.image} />
+            <Photo src={course.image} alt={course.title} className={styles.image} sizes="(max-width: 1060px) 100vw, 1020px" first />
             <h2 className={styles.heading}>Materials</h2>
             <ul className={styles.materials}>
                 {course.materials.map(material => (
                     <li key={material.id}>
-                        <a href={material.url}>
+                        <a href={material.url} target="_blank" rel="noreferrer">
                             <MaterialIcon type={material.type} />
                             <span>{material.title}</span>
                         </a>

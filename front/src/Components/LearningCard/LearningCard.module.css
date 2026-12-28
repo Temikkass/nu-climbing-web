@@ -50,18 +50,23 @@
     gap: 6px;
 }
 
-.materials li {
+.materials a {
     display: flex;
     align-items: center;
     gap: 8px;
     background-color: var(--color-brown);
     color: white;
+    text-decoration: none;
     padding: 6px 10px;
     font-size: 14px;
     font-family: 'HeadingFont', sans-serif;
 }
 
-.materials li span {
+.materials a:hover {
+    background-color: var(--color-brown-hover);
+}
+
+.materials a span {
     min-width: 0;
     white-space: nowrap;
     overflow: hidden;

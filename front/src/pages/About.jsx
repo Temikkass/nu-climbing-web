@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Photo from '../Components/Photo/Photo.jsx'
 import { getAbout } from '../api/about.js'
 import styles from './About.module.css'
 
@@ -38,7 +39,7 @@ function About() {
                         </div>
                     )}
                 </div>
-                {about.image && <img src={about.image} alt={about.title} className={styles.image} />}
+                {about.image && <Photo src={about.image} alt={about.title} className={styles.image} sizes="(max-width: 720px) 100vw, 780px" first />}
             </section>
 
             {about.facts.length > 0 && (
@@ -97,7 +98,7 @@ function About() {
                             {about.team.map(person => (
                                 <li key={person.id}>
                                     {person.photo
-                                        ? <img src={person.photo} alt={person.name} />
+                                        ? <Photo src={person.photo} alt={person.name} sizes="200px" />
                                         : <span className={styles.initials} aria-hidden="true">{initials(person.name)}</span>}
                                     <span className={styles.name}>{person.name}</span>
                                     {person.role && <span className={styles.role}>{person.role}</span>}

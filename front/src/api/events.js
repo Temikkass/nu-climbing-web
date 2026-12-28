@@ -1,4 +1,5 @@
 import { API_URL, getDoc, imageUrl, listDocs, paragraphs } from './client.js'
+import { withFastPhotos } from '../utils/photos.js'
 import { isPast } from '../utils/events.js'
 
 // Backend document -> the shape the pages use. `registered` is counted by the backend.
@@ -12,7 +13,7 @@ function toEvent(doc) {
         capacity: doc.capacity,
         registered: doc.registered ?? 0,
         // Formatted text for the page itself, plain paragraphs for card previews.
-        html: doc.bodyHtml ?? '',
+        html: withFastPhotos(doc.bodyHtml),
         text: paragraphs(doc.bodyText),
     }
 }

@@ -1,4 +1,5 @@
 import { getDoc, imageUrl, listDocs, paragraphs } from './client.js'
+import { withFastPhotos } from '../utils/photos.js'
 
 // Backend document -> the shape the pages use.
 function toProject(doc) {
@@ -7,7 +8,7 @@ function toProject(doc) {
         title: doc.title,
         image: imageUrl(doc.image),
         // Formatted text for the page itself, plain paragraphs for card previews.
-        html: doc.bodyHtml ?? '',
+        html: withFastPhotos(doc.bodyHtml),
         text: paragraphs(doc.bodyText),
     }
 }
