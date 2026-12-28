@@ -102,9 +102,11 @@ export interface Config {
   };
   fallbackLocale: null;
   globals: {
+    home: Home;
     about: About;
   };
   globalsSelect: {
+    home: HomeSelect<false> | HomeSelect<true>;
     about: AboutSelect<false> | AboutSelect<true>;
   };
   locale: null;
@@ -161,11 +163,15 @@ export interface Post {
   };
   bodyHtml?: string | null;
   bodyText?: string | null;
+  /**
+   * Shown as a grid of photos at the end of the post. You can add many at once.
+   */
+  gallery?: (number | Media)[] | null;
   updatedAt: string;
   createdAt: string;
 }
 /**
- * Photos for posts, projects, events and courses.
+ * Photos for the site. Large photos are made smaller automatically when you upload them.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
@@ -421,6 +427,7 @@ export interface PostsSelect<T extends boolean = true> {
   body?: T;
   bodyHtml?: T;
   bodyText?: T;
+  gallery?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -571,6 +578,21 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home".
+ */
+export interface Home {
+  id: number;
+  /**
+   * A wide (horizontal) photo looks best. Empty: the standard photo.
+   */
+  image?: (number | null) | Media;
+  title: string;
+  text: string;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "about".
  */
 export interface About {
@@ -625,6 +647,18 @@ export interface About {
   };
   updatedAt?: string | null;
   createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home_select".
+ */
+export interface HomeSelect<T extends boolean = true> {
+  image?: T;
+  title?: T;
+  text?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -5,6 +5,7 @@ import Button from '../Components/Button/Button.jsx'
 import Card from '../Components/Card/Card.jsx'
 import LearningCard from '../Components/LearningCard/LearningCard.jsx'
 import heroImage from '../assets/hero_image.jpg'
+import { getHome } from '../api/home.js'
 import { getNextEvent } from '../api/events.js'
 import { getLatestProject } from '../api/projects.js'
 import { getLatestPosts } from '../api/posts.js'
@@ -23,7 +24,16 @@ const POST_COUNT = 4
 const COURSE_COUNT = 2
 const FEATURE_SENTENCES = 5
 
+// Shown until the backend answers, and if it does not. No photo while loading, so the standard one
+// does not flash before the photo chosen in the admin.
+const LOADING_HERO = {
+    title: "NU Climbing Club",
+    text: "We are a group of students who share a passion for climbing, and we want to share it with everyone around us.",
+    image: null,
+}
+
 function Home() {
+    const [hero, setHero] = useState(LOADING_HERO)
     // The yellow section shows the upcoming event, or the latest project if there is none.
     const [event, setEvent] = useState(null)
     const [project, setProject] = useState(null)
@@ -31,6 +41,10 @@ function Home() {
     const [courses, setCourses] = useState([])
 
     useEffect(() => {
+        getHome().then(home => {
+            const loaded = home ?? LOADING_HERO
+            setHero({ ...loaded, image: loaded.image ?? heroImage })
+        })
         Promise.all([getNextEvent(), getLatestProject()]).then(([nextEvent, latestProject]) => {
             setEvent(nextEvent)
             setProject(nextEvent ? null : latestProject)
@@ -44,9 +58,9 @@ function Home() {
     return (
         <>
             <Hero
-                heroImage={heroImage}
-                heroTitle="NU Climbing Club"
-                heroText="We are a group of students who share a passion for climbing, and we want to share it with everyone around us."
+                heroImage={hero.image}
+                heroTitle={hero.title}
+                heroText={hero.text}
                 buttonText="Learn More"
                 buttonLink="/about"
             />

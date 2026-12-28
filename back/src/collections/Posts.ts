@@ -20,5 +20,13 @@ export const Posts: CollectionConfig = {
       admin: { position: 'sidebar', date: { pickerAppearance: 'dayAndTime' } },
     },
     ...bodyFields(),
+    {
+      name: 'gallery',
+      label: 'Photo gallery',
+      type: 'upload',
+      relationTo: 'media',
+      hasMany: true,
+      admin: { description: 'Shown as a grid of photos at the end of the post. You can add many at once.' },
+    },
   ],
 }

@@ -1,0 +1,141 @@
+.gallery {
+    margin: 40px 0;
+}
+
+.gallery h2 {
+    font-family: 'HeadingFont', sans-serif;
+    font-size: 30px;
+    color: var(--color-text);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.thumb {
+    padding: 0;
+    border: none;
+    aspect-ratio: 4 / 3;
+    background-color: var(--color-yellow);
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.2s;
+}
+
+.thumb:hover img {
+    transform: scale(1.04);
+}
+
+.thumb:focus-visible {
+    outline: 3px solid var(--color-brown);
+    outline-offset: 2px;
+}
+
+/* The large photo, on top of the whole page */
+.viewer {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+/* The page behind does not scroll while a photo is open. */
+:global(body):has(.viewer[open]) {
+    overflow: hidden;
+}
+
+.viewer::backdrop {
+    background-color: rgba(0, 0, 0, 0.88);
+}
+
+.viewer img {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    max-width: calc(100vw - 140px);
+    max-height: calc(100dvh - 100px);
+}
+
+.close,
+.previous,
+.next {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: none;
+    background-color: var(--color-yellow);
+    color: var(--color-brown);
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.close {
+    top: 12px;
+    right: 12px;
+}
+
+.previous,
+.next {
+    top: calc(50% - 24px);
+}
+
+.previous {
+    left: 12px;
+}
+
+.next {
+    right: 12px;
+}
+
+.count {
+    position: absolute;
+    bottom: 14px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: white;
+    font-family: 'BodyFont', sans-serif;
+    font-size: 17px;
+    pointer-events: none;
+}
+
+@media (max-width: 720px) {
+    .gallery h2 {
+        font-size: 24px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    /* The photo uses the full width; the arrows sit below it. */
+    .viewer img {
+        max-width: 100vw;
+        max-height: calc(100dvh - 150px);
+    }
+
+    .previous,
+    .next {
+        top: auto;
+        bottom: 12px;
+    }
+
+    .count {
+        bottom: 26px;
+    }
+}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import Gallery from '../Components/Gallery/Gallery.jsx'
 import { getPost } from '../api/posts.js'
 import styles from './Post.module.css'
 
@@ -36,6 +37,7 @@ function Post() {
             <img src={post.image} alt={post.title} className={styles.image} />
             {/* Formatted text from the admin editor; the backend builds this HTML and escapes it. */}
             <div className={styles.text} dangerouslySetInnerHTML={{ __html: post.html }} />
+            {post.gallery.length > 0 && <Gallery photos={post.gallery} />}
         </main>
     );
 }

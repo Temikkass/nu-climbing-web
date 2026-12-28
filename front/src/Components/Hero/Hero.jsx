@@ -6,7 +6,8 @@ import styles from './Hero.module.css'
 function Hero({ heroImage, heroTitle, heroText, buttonText, buttonLink }) {
     return (
         <div className={styles.hero}>
-            <div className={styles.photo} style={{ backgroundImage: `url(${heroImage})` }} />
+            {/* Quotes: a file name like "photo (1).jpg" breaks url() without them. No photo while it loads. */}
+            <div className={styles.photo} style={heroImage ? { backgroundImage: `url("${heroImage}")` } : undefined} />
             <div className={styles.box}>
                 <h1>{heroTitle}</h1>
                 <p>{heroText}</p>

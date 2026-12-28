@@ -13,6 +13,12 @@ function toPost(doc) {
         // Formatted text for the page itself, plain paragraphs for card previews.
         html: doc.bodyHtml ?? '',
         text: paragraphs(doc.bodyText),
+        // Photos for the grid at the end. A photo deleted in the admin has no url: skip it.
+        gallery: (doc.gallery ?? []).filter(photo => photo?.url).map(photo => ({
+            id: photo.id,
+            url: imageUrl(photo),
+            alt: photo.alt ?? '',
+        })),
     }
 }
 
