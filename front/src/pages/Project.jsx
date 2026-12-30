@@ -23,7 +23,7 @@ function Project() {
     if (!project) {
         return (
             <main className="page">
-                <Link to="/projects?tab=projects" className={styles.back}>← Back to projects</Link>
+                <Link to="/projects" className={styles.back}>← Back to projects</Link>
                 <h1>Project not found</h1>
             </main>
         )
@@ -31,7 +31,7 @@ function Project() {
 
     return (
         <main className="page">
-            <Link to="/projects?tab=projects" className={styles.back}>← Back to projects</Link>
+            <Link to="/projects" className={styles.back}>← Back to projects</Link>
             <h1>{project.title}</h1>
             <Photo src={project.image} alt={project.title} className={styles.image} sizes="(max-width: 1060px) 100vw, 1020px" first />
             {/* Formatted text from the admin editor; the backend builds this HTML and escapes it. */}

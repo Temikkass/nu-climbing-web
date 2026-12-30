@@ -42,7 +42,7 @@ function EventRegister() {
     if (!event) {
         return (
             <main className="page">
-                <Link to="/projects" className={postStyles.back}>← Back to events</Link>
+                <Link to="/projects?tab=events" className={postStyles.back}>← Back to events</Link>
                 <h1>Event not found</h1>
             </main>
         )
