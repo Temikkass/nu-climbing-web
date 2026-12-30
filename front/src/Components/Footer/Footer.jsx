@@ -24,7 +24,10 @@ function Footer() {
                         </li>
                     ))}
                 </ul>
-                <p className={styles.credit}>Fonts: Tanker and Bespoke Serif by Indian Type Foundry</p>
+                <div className={styles.credits}>
+                    <p>Developed by Temirlan & Yernar</p>
+                    <p>Fonts: Tanker and Bespoke Serif by Indian Type Foundry</p>
+                </div>
             </div>
         </footer>
     );

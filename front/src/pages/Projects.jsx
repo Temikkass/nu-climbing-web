@@ -9,7 +9,7 @@ import styles from './Projects.module.css'
 
 function Projects() {
     const [searchParams, setSearchParams] = useSearchParams()
-    const tab = searchParams.get('tab') === 'projects' ? 'projects' : 'events'
+    const tab = searchParams.get('tab') === 'events' ? 'events' : 'projects'
     const [events, setEvents] = useState([])
     const [projects, setProjects] = useState([])
 
@@ -20,7 +20,7 @@ function Projects() {
 
     // The tab lives in the URL so Back from a detail page returns to the same tab.
     function selectTab(name) {
-        setSearchParams(name === 'events' ? {} : { tab: name }, { replace: true })
+        setSearchParams(name === 'projects' ? {} : { tab: name }, { replace: true })
     }
 
     return (
@@ -29,17 +29,17 @@ function Projects() {
             <div className={styles.tabs}>
                 <button
                     className={styles.tab}
-                    aria-pressed={tab === 'events'}
-                    onClick={() => selectTab('events')}
-                >
-                    Events
-                </button>
-                <button
-                    className={styles.tab}
                     aria-pressed={tab === 'projects'}
                     onClick={() => selectTab('projects')}
                 >
                     Projects
+                </button>
+                <button
+                    className={styles.tab}
+                    aria-pressed={tab === 'events'}
+                    onClick={() => selectTab('events')}
+                >
+                    Events
                 </button>
             </div>
             <div className="card-grid">

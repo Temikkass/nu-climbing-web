@@ -53,12 +53,23 @@
     color: var(--color-yellow);
 }
 
-.credit {
+.credits {
     flex-basis: 100%;
-    margin: 16px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 40px;
+    margin-top: 8px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
     font-size: 13px;
     font-family: 'BodyFont', sans-serif;
     color: rgba(255, 255, 255, 0.6);
+}
+
+.credits p {
+    margin: 0;
 }
 
 @media (max-width: 720px) {

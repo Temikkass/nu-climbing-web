@@ -26,7 +26,7 @@ function Event() {
     if (!event) {
         return (
             <main className="page">
-                <Link to="/projects" className={postStyles.back}>← Back to events</Link>
+                <Link to="/projects?tab=events" className={postStyles.back}>← Back to events</Link>
                 <h1>Event not found</h1>
             </main>
         )
@@ -36,7 +36,7 @@ function Event() {
 
     return (
         <main className="page">
-            <Link to="/projects" className={postStyles.back}>← Back to events</Link>
+            <Link to="/projects?tab=events" className={postStyles.back}>← Back to events</Link>
             <h1>{event.title}</h1>
             <Photo src={event.image} alt={event.title} className={postStyles.image} sizes="(max-width: 1060px) 100vw, 1020px" first />
             <dl className={styles.details}>

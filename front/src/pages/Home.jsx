@@ -83,7 +83,7 @@ function Home() {
                                 <Button to={`/events/${event.id}/register`} disabled={eventState !== 'open'}>
                                     {registrationLabels[eventState]}
                                 </Button>
-                                <Button to="/projects" outline>OTHER EVENTS</Button>
+                                <Button to="/projects?tab=events" outline>OTHER EVENTS</Button>
                             </Feature>
                         )}
                         {project && (
@@ -94,7 +94,7 @@ function Home() {
                                 imageSide="right"
                             >
                                 <Button to={`/projects/${project.id}`}>READ MORE</Button>
-                                <Button to="/projects?tab=projects" outline>OTHER PROJECTS</Button>
+                                <Button to="/projects" outline>OTHER PROJECTS</Button>
                             </Feature>
                         )}
                     </div>
